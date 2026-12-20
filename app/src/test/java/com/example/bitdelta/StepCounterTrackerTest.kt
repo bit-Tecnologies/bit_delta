@@ -40,6 +40,17 @@ class StepCounterTrackerTest {
     }
 
     @Test
+    fun valueDropOnTheSameBootIsTreatedAsCounterResetAndCounted() {
+        val tracker = StepCounterTracker(100L, initialSensorValue = 5_000L, initialBootId = 7L)
+
+        // The sensor hardware was reset without a reboot: the new value was walked since the reset.
+        assertEquals(103L, tracker.onCounterValue(3L, bootId = 7L))
+        assertEquals(3L, tracker.lastSensorValue)
+        // Counting continues from the new baseline.
+        assertEquals(110L, tracker.onCounterValue(10L, bootId = 7L))
+    }
+
+    @Test
     fun firstEverReadingDoesNotCountUnseenHistory() {
         val tracker = StepCounterTracker(0L)
 
