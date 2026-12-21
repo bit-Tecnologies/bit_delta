@@ -1,6 +1,8 @@
 # Built artifacts
 **/build/
 **/release/
+# Скилл релиза агента — это исходник, не вывод сборки
+!.claude/skills/release/
 *.apk
 *.aar
 *.ap_
@@ -25,6 +27,8 @@ Thumbs.db
 # Secrets & Keys
 *.jks
 *.keystore
+*.p12
+*.pfx
 google-services.json
 
 # Временная папка Kotlin (не сами .kt файлы)
